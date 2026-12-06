@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laxman R. Shet Narvenkar | Cyber Security &amp; Software Dev</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #141414;
+      color: #e2e8f0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .ide-scroll::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    .ide-scroll::-webkit-scrollbar-track {
+      background: #1e1e1e;
+    }
+    .ide-scroll::-webkit-scrollbar-thumb {
+      background: #3a3d41;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="p-0 sm:p-4 md:p-6 flex items-center justify-center">
+
+  <div class="w-full max-w-6xl min-h-screen sm:min-h-[88vh] sm:rounded-xl overflow-hidden border border-[#333333] bg-[#1e1e1e] shadow-2xl flex flex-col">
+    <!-- Top Window Title Bar -->
+    <header class="flex items-center justify-between px-4 py-2.5 bg-[#323233] border-b border-[#252526] text-xs text-slate-300">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="w-3 h-3 rounded-full bg-[#ff5f56] shrink-0"></span>
+        <span class="w-3 h-3 rounded-full bg-[#ffbd2e] shrink-0"></span>
+        <span class="w-3 h-3 rounded-full bg-[#27c93f] shrink-0"></span>
+        <span class="ml-2 font-mono-code truncate">Laxman86.github.io — Visual Studio Code</span>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <button type="button" id="toggle-terminal-btn" class="font-mono-code text-[11px] px-2 py-0.5 rounded bg-[#252526] border border-[#3c3c3c] hover:border-sky-400 text-sky-300">
+          Terminal
+        </button>
+        <span class="hidden sm:inline font-mono-code text-[11px] text-emerald-400">main*</span>
+      </div>
+    </header>
+
+    <!-- Main IDE Workspace -->
+    <div class="flex-1 grid grid-cols-1 md:grid-cols-4 min-h-0">
+      <!-- Explorer Sidebar -->
+      <aside class="bg-[#252526] border-b md:border-b-0 md:border-r border-[#333333] p-3 flex flex-col justify-between">
+        <div>
+          <div class="text-[11px] font-semibold tracking-wider text-slate-400 uppercase mb-2 px-1">Explorer · LAXMAN86</div>
+          <nav aria-label="Portfolio files" id="sidebar-files" class="flex md:flex-col gap-1 overflow-x-auto ide-scroll pb-1 md:pb-0">
+            <!-- Rendered by JS -->
+          </nav>
+        </div>
+
+        <div class="hidden md:block pt-4 mt-4 border-t border-[#333333] text-[11px] font-mono-code text-slate-400 space-y-1 px-1">
+          <div class="text-slate-300 font-semibold">WORKSPACE INFO</div>
+          <div>Role: MSc Cyber Security</div>
+          <div>Host: NFSU Goa</div>
+          <div>B.Voc CGPA: 9.04</div>
+        </div>
+      </aside>
+
+      <!-- Editor & Optional Terminal Pane -->
+      <div class="md:col-span-3 flex flex-col min-w-0">
+        <!-- File Tabs -->
+        <div id="editor-tabs" class="flex overflow-x-auto ide-scroll bg-[#252526] border-b border-[#333333] text-xs font-mono-code">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Breadcrumb -->
+        <div id="breadcrumb" class="px-4 py-1.5 bg-[#1e1e1e] border-b border-[#2a2a2a] text-[11px] font-mono-code text-slate-400">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Editor Content -->
+        <main id="editor-content" class="flex-1 p-4 sm:p-6 overflow-y-auto ide-scroll">
+          <!-- Rendered by JS -->
+        </main>
+
+        <!-- Collapsible Bottom Terminal -->
+        <section id="bottom-terminal" class="hidden border-t border-[#333333] bg-[#181818] p-3 font-mono-code text-xs space-y-2">
+          <div class="flex items-center justify-between text-[11px] text-slate-400">
+            <span>TERMINAL · bash (quick jump)</span>
+            <button type="button" id="close-terminal-btn" class="hover:text-white">✕</button>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-open-file="about.md" class="px-2 py-1 rounded bg-[#252526] border border-[#3c3c3c] hover:border-sky-400 text-sky-300">open about.md</button>
+            <button type="button" data-open-file="projects.json" class="px-2 py-1 rounded bg-[#252526] border border-[#3c3c3c] hover:border-sky-400 text-sky-300">open projects.json</button>
+            <button type="button" data-open-file="education.ts" class="px-2 py-1 rounded bg-[#252526] border border-[#3c3c3c] hover:border-sky-400 text-sky-300">open education.ts</button>
+            <button type="button" data-open-file="hobbies.yml" class="px-2 py-1 rounded bg-[#252526] border border-[#3c3c3c] hover:border-sky-400 text-sky-300">open hobbies.yml</button>
+            <button type="button" data-open-file="blog" class="px-2 py-1 rounded bg-[#252526] border border-[#3c3c3c] hover:border-sky-400 text-sky-300">open blog/</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Bottom Status Bar -->
+    <footer class="flex flex-wrap items-center justify-between gap-2 px-4 py-1.5 bg-[#007acc] text-white text-[11px] font-mono-code">
+      <div>⎇ main · Laxman86.github.io</div>
+      <div>NFSU Goa · MSc Cyber Security</div>
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 px-4 py-2 rounded-lg bg-[#252526] border border-emerald-400 text-emerald-300 text-xs font-mono-code shadow-xl opacity-0 pointer-events-none transition-opacity duration-200">
+    Copied
+  </div>
+
+  <script>
+    /* =====================================================================
+       EDIT YOUR PORTFOLIO DATA BELOW
+       You can edit projects, education, hobbies, and add blog posts here.
+       ===================================================================== */
+    const DATA = {
+      name: "Laxman R. Shet Narvenkar",
+      handle: "Laxman86",
+      role: "MSc Cyber Security @ NFSU Goa",
+      bio: "Currently pursuing an MSc in Cyber Security at the National Forensic Sciences University (NFSU), Goa. Graduated with a B.Voc in Software Development from Parvatibai Chowgule College of Arts and Science (Autonomous) with 9.04 CGPA, where I was a Merit Student and one of the batch toppers (2022–2025).",
+      github: "https://github.com/Laxman86",
+      linkedin: "https://www.linkedin.com/in/laxman-shet-narvenkar-8b4772318",
+      emails: [
+        "laxmannarvenkar@gmail.com",
+        "laxmanshetnarvekar@gmail.com"
+      ],
+      projects: [
+        {
+          name: "HyperDeck",
+          url: "https://github.com/Laxman86/HyperDeck",
+          tag: "Software / Tooling",
+          note: "Hosted on GitHub. Edit this note in index.html to describe what HyperDeck does and the tech stack used."
+        },
+        {
+          name: "Sentinel-Network-Intrusion-Detection-System",
+          url: "https://github.com/Laxman86/Sentinel-Network-Intrusion-Detection-System",
+          tag: "Cyber Security / NIDS",
+          note: "Network intrusion detection project. Edit this note in index.html to add detection methods and stack details."
+        },
+        {
+          name: "mobilechain-guard",
+          url: "https://github.com/Laxman86/mobilechain-guard",
+          tag: "Security / Mobile",
+          note: "Security-focused repository. Edit this note in index.html to add architecture and key features."
+        },
+        {
+          name: "Event-ticket-verification",
+          url: "https://github.com/Laxman86/Event-ticket-verification",
+          tag: "Verification / Web",
+          note: "Event ticket verification system. Edit this note in index.html to add workflow and tech stack details."
+        }
+      ],
+      education: [
+        {
+          degree: "MSc in Cyber Security",
+          school: "National Forensic Sciences University (NFSU), Goa",
+          period: "Currently Pursuing",
+          highlights: [
+            "Postgraduate studies focused on cybersecurity and defense."
+          ]
+        },
+        {
+          degree: "B.Voc in Software Development",
+          school: "Parvatibai Chowgule College of Arts and Science (Autonomous)",
+          period: "2022 – 2025",
+          highlights: [
+            "CGPA: 9.04",
+            "Merit Student & one of the Toppers of the 2022–2025 batch"
+          ]
+        }
+      ],
+      hobbies: [
+        {
+          name: "Flutist & Indian Classical Music",
+          desc: "Trained in Indian Classical music; I play the flute and spend a lot of time listening to classical music."
+        },
+        {
+          name: "Football",
+          desc: "Love playing football and following the game."
+        }
+      ],
+      blog: [
+        {
+          slug: "01-hello-world.md",
+          title: "From B.Voc Software Dev to MSc Cyber Security at NFSU Goa",
+          date: "Starter Slot",
+          tags: ["cybersecurity", "nfsu-goa", "journey"],
+          body: "Replace this starter text with your first post—for example, what inspired your move from software development at Parvatibai Chowgule College into cybersecurity at NFSU Goa, and what you're exploring this semester."
+        },
+        {
+          slug: "02-sentinel-nids.md",
+          title: "Notes on Building Sentinel Network Intrusion Detection System",
+          date: "Idea Slot",
+          tags: ["nids", "network-security", "project"],
+          body: "Use this post slot to walk through how Sentinel-Network-Intrusion-Detection-System works, the traffic or alert pipeline you built, and what you learned while testing it."
+        },
+        {
+          slug: "03-flute-and-code.md",
+          title: "Indian Classical Flute, Focus, and Security Engineering",
+          date: "Idea Slot",
+          tags: ["music", "flute", "reflections"],
+          body: "A personal post slot connecting your training in Indian Classical music and flute practice with focus, pattern recognition, and debugging."
+        }
+      ]
+    };
+
+    const FILES = [
+      { id: "about.md", label: "about.md", icon: "M↓" },
+      { id: "projects.json", label: "projects.json", icon: "{}" },
+      { id: "education.ts", label: "education.ts", icon: "TS" },
+      { id: "hobbies.yml", label: "hobbies.yml", icon: "⚙" },
+      { id: "blog", label: "blog/", icon: "✎" }
+    ];
+
+    let activeFile = "about.md";
+    let activeBlogSlug = DATA.blog[0].slug;
+    let toastTimer = null;
+
+    const sidebarEl = document.getElementById("sidebar-files");
+    const tabsEl = document.getElementById("editor-tabs");
+    const breadcrumbEl = document.getElementById("breadcrumb");
+    const contentEl = document.getElementById("editor-content");
+    const terminalEl = document.getElementById("bottom-terminal");
+    const toastEl = document.getElementById("toast");
+
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove("opacity-0");
+      toastEl.classList.add("opacity-100");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("opacity-100");
+        toastEl.classList.add("opacity-0");
+      }, 1800);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Copied: " + text)).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Copied: " + text);
+      } catch (e) {
+        showToast("Unable to copy");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderAbout() {
+      return `
+        <div class="space-y-5">
+          <div class="font-mono-code text-xs text-slate-500">// Profile &amp; Contact</div>
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-bold text-sky-400 font-mono-code"># ${esc(DATA.name)}</h1>
+            <p class="text-emerald-400 font-mono-code text-sm mt-1">&gt; ${esc(DATA.role)}</p>
+          </div>
+          <p class="text-slate-300 text-sm leading-relaxed max-w-3xl">${esc(DATA.bio)}</p>
+
+          <div class="pt-2 space-y-2">
+            <div class="font-mono-code text-xs text-slate-400">Links &amp; Contact:</div>
+            <div class="flex flex-wrap gap-2">
+              <a href="${DATA.github}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded bg-[#252526] border border-[#3c3c3c] hover:border-sky-400 text-sky-300 text-xs font-mono-code">GitHub (@${esc(DATA.handle)}) ↗</a>
+              <a href="${DATA.linkedin}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded bg-[#252526] border border-[#3c3c3c] hover:border-sky-400 text-sky-300 text-xs font-mono-code">LinkedIn ↗</a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 max-w-2xl">
+              ${DATA.emails.map((email) => `
+                <div class="p-3 rounded bg-[#252526] border border-[#333333] flex items-center justify-between gap-2">
+                  <a href="mailto:${esc(email)}" class="text-xs font-mono-code text-emerald-300 hover:underline truncate">${esc(email)}</a>
+                  <button type="button" data-copy="${esc(email)}" class="px-2 py-1 rounded bg-[#1e1e1e] border border-[#3c3c3c] hover:border-emerald-400 text-[11px] font-mono-code text-slate-300 shrink-0">Copy</button>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProjects() {
+      return `
+        <div class="space-y-4">
+          <div class="font-mono-code text-xs text-slate-500">// ${DATA.projects.length} pinned repositories from github.com/${esc(DATA.handle)}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            ${DATA.projects.map((p, idx) => `
+              <article class="p-4 rounded-lg bg-[#252526] border border-[#333333] hover:border-sky-400 transition-colors flex flex-col justify-between gap-3">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono-code text-xs text-amber-300">"project_0${idx + 1}"</span>
+                    <span class="text-[11px] px-2 py-0.5 rounded bg-sky-500/10 text-sky-300 border border-sky-500/20 font-mono-code">${esc(p.tag)}</span>
+                  </div>
+                  <h2 class="text-sm font-semibold text-slate-100 mt-1.5 break-all">${esc(p.name)}</h2>
+                  <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">${esc(p.note)}</p>
+                </div>
+                <div class="pt-2 border-t border-[#333333] flex items-center justify-between">
+                  <span class="text-[11px] font-mono-code text-slate-500 truncate">${esc(p.url.replace("https://", ""))}</span>
+                  <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-mono-code text-sky-400 hover:underline shrink-0 ml-2">Open Repo ↗</a>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEducation() {
+      return `
+        <div class="space-y-4">
+          <div class="font-mono-code text-xs text-slate-500">// Academic background &amp; achievements</div>
+          <div class="space-y-3">
+            ${DATA.education.map((ed) => `
+              <article class="p-4 rounded-lg bg-[#252526] border border-[#333333] space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h2 class="text-sm sm:text-base font-semibold text-sky-300">${esc(ed.degree)}</h2>
+                  <span class="font-mono-code text-xs text-emerald-400">${esc(ed.period)}</span>
+                </div>
+                <div class="text-xs text-slate-200">${esc(ed.school)}</div>
+                <ul class="list-disc list-inside text-xs text-amber-300 font-mono-code pt-1 space-y-0.5">
+                  ${ed.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}
+                </ul>
+              </article>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHobbies() {
+      return `
+        <div class="space-y-4">
+          <div class="font-mono-code text-xs text-slate-500"># Interests outside cybersecurity &amp; code</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            ${DATA.hobbies.map((h) => `
+              <article class="p-4 rounded-lg bg-[#252526] border border-[#333333] space-y-1.5">
+                <h2 class="text-sm font-semibold text-emerald-300">${esc(h.name)}</h2>
+                <p class="text-xs text-slate-300 leading-relaxed">${esc(h.desc)}</p>
+              </article>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBlog() {
+      const activePost = DATA.blog.find((b) => b.slug === activeBlogSlug) || DATA.blog[0];
+      return `
+        <div class="space-y-4">
+          <div class="font-mono-code text-xs text-slate-500">// ~/Laxman86/blog — Click a file to preview, edit DATA.blog in index.html to publish</div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            <div class="space-y-2">
+              ${DATA.blog.map((b) => `
+                <button type="button" data-blog-slug="${esc(b.slug)}" class="w-full text-left p-3 rounded-lg border text-xs font-mono-code transition-colors ${b.slug === activePost.slug ? "bg-[#2a2d2e] border-sky-400 text-sky-300" : "bg-[#252526] border-[#333333] text-slate-300 hover:border-slate-500"}">
+                  <div class="font-semibold">${esc(b.slug)}</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5 truncate">${esc(b.title)}</div>
+                </button>
+              `).join("")}
+            </div>
+            <article class="md:col-span-2 p-4 rounded-lg bg-[#252526] border border-[#333333] space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20">${esc(activePost.date)}</span>
+                <div class="flex flex-wrap gap-1.5 font-mono-code text-[11px] text-slate-400">
+                  ${activePost.tags.map((t) => `<span>#${esc(t)}</span>`).join("")}
+                </div>
+              </div>
+              <h2 class="text-base font-bold text-slate-100">${esc(activePost.title)}</h2>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${esc(activePost.body)}</p>
+            </article>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      sidebarEl.innerHTML = FILES.map((f) => `
+        <button type="button" data-file="${f.id}" class="flex items-center gap-2 px-2.5 py-1.5 rounded text-xs font-mono-code whitespace-nowrap text-left transition-colors ${activeFile === f.id ? "bg-[#37373d] text-white" : "text-slate-300 hover:bg-[#2a2d2e]"}">
+          <span class="text-sky-400 w-4 text-center">${f.icon}</span>
+          <span>${esc(f.label)}</span>
+        </button>
+      `).join("");
+
+      tabsEl.innerHTML = FILES.map((f) => `
+        <button type="button" data-file="${f.id}" class="px-4 py-2 border-r border-[#333333] whitespace-nowrap transition-colors ${activeFile === f.id ? "bg-[#1e1e1e] text-sky-300 border-t-2 border-t-sky-400" : "text-slate-400 hover:text-slate-200"}">
+          ${esc(f.label)}
+        </button>
+      `).join("");
+
+      const currentLabel = FILES.find((f) => f.id === activeFile)?.label || activeFile;
+      breadcrumbEl.textContent = `Laxman86.github.io > ${currentLabel}`;
+
+      if (activeFile === "about.md") contentEl.innerHTML = renderAbout();
+      else if (activeFile === "projects.json") contentEl.innerHTML = renderProjects();
+      else if (activeFile === "education.ts") contentEl.innerHTML = renderEducation();
+      else if (activeFile === "hobbies.yml") contentEl.innerHTML = renderHobbies();
+      else contentEl.innerHTML = renderBlog();
+    }
+
+    document.addEventListener("click", (e) => {
+      const fileBtn = e.target.closest("[data-file], [data-open-file]");
+      if (fileBtn) {
+        activeFile = fileBtn.getAttribute("data-file") || fileBtn.getAttribute("data-open-file");
+        render();
+        return;
+      }
+      const blogBtn = e.target.closest("[data-blog-slug]");
+      if (blogBtn) {
+        activeBlogSlug = blogBtn.getAttribute("data-blog-slug");
+        render();
+        return;
+      }
+      const copyBtn = e.target.closest("[data-copy]");
+      if (copyBtn) {
+        copyText(copyBtn.getAttribute("data-copy"));
+      }
+    });
+
+    document.getElementById("toggle-terminal-btn").addEventListener("click", () => {
+      terminalEl.classList.toggle("hidden");
+    });
+
+    document.getElementById("close-terminal-btn").addEventListener("click", () => {
+      terminalEl.classList.add("hidden");
+    });
+
+    render();
+  </script>
+</body>
+</html>
